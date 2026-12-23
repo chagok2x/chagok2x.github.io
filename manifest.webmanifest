@@ -1,0 +1,22 @@
+{
+  "name": "차곡",
+  "short_name": "차곡",
+  "description": "우리 차의 주차 위치를 가족과 함께 기록하고 확인해요.",
+  "lang": "ko",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#21634e",
+  "background_color": "#fafaf9",
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png" },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
