@@ -1,6 +1,6 @@
 // 빌드에 포함된 공개 파일만 저장한다. 계정 응답과 공유 주소는 캐시 키에도 넣지 않는다.
 const prefix = 'chagok-pages-'
-const version = prefix + 'c43997cd0d0063816db5'
+const version = prefix + 'b7492e5fc38480081ea0'
 const root = self.registration.scope
 const files = [
   'index.html',
