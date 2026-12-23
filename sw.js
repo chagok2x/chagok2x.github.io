@@ -1,6 +1,6 @@
 // 빌드에 포함된 공개 파일만 저장한다. 계정 응답과 공유 주소는 캐시 키에도 넣지 않는다.
 const prefix = 'chagok-pages-'
-const version = prefix + 'b7492e5fc38480081ea0'
+const version = prefix + '2c91d543c822ed45949b'
 const root = self.registration.scope
 const files = [
   'index.html',
@@ -15,7 +15,8 @@ self.addEventListener('install', (event) =>
       .open(version)
       .then((cache) =>
         cache.addAll(files.map((url) => new Request(url, { cache: 'reload' }))),
-      ),
+      )
+      .then(() => self.skipWaiting()),
   ),
 )
 self.addEventListener('activate', (event) =>
@@ -37,17 +38,8 @@ self.addEventListener('fetch', (event) => {
   event.respondWith(
     (async () => {
       const cached = await (await caches.open(version)).match(url.href)
-      if (request.mode !== 'navigate' && cached) return cached
-      try {
-        const response = await fetch(url.href, {
-          cache: 'no-cache',
-          redirect: 'error',
-        })
-        if (response.ok || !cached) return response
-      } catch {
-        if (!cached) throw new Error('offline')
-      }
-      return cached
+      if (cached) return cached
+      return fetch(url.href, { cache: 'no-cache', redirect: 'error' })
     })(),
   )
 })
