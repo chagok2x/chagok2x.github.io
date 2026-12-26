@@ -1,6 +1,6 @@
 // 빌드에 포함된 공개 파일만 저장한다. 계정 응답과 공유 주소는 캐시 키에도 넣지 않는다.
 const prefix = 'chagok-pages-'
-const version = prefix + '826b6e35e6ddd44089d0'
+const version = prefix + '8fd619979aadf8267d98'
 const root = self.registration.scope
 const files = ["index.html","icon-192.png","icon-512.png","manifest.webmanifest","manifest-dark.webmanifest","privacy.html"].map((p) => new URL(p, root).href)
 self.addEventListener('install', (event) =>
