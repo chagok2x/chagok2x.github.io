@@ -1,6 +1,6 @@
 // 빌드에 포함된 공개 파일만 저장한다. 계정 응답과 공유 주소는 캐시 키에도 넣지 않는다.
 const prefix = 'chagok-pages-'
-const version = prefix + '57e8f051097cb64daf60'
+const version = prefix + '0dad81720386c3474856'
 const optionalVersion = prefix + 'ocr-90b7f251c4ecb0d009b0'
 const root = self.registration.scope
 const optional = ["pillar-worker.js","tesseract-core-lstm.js","pillar-core.bin","pillar-eng.bin"].map((p) => new URL(p, root).href)
